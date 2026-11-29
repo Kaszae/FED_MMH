@@ -58,7 +58,7 @@ function App() {
                         path="/locations"
                         element={
                             // Protected route: without a login, back to the start page
-                            auth ? <LocationsPage /> : <Navigate to="/" replace />
+                            auth ? <LocationsPage token={auth.token} /> : <Navigate to="/" replace />
                         }
                     />
                     <Route path="*" element={<Navigate to="/" replace />} />
