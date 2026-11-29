@@ -1,4 +1,5 @@
 import type { Role } from '../domain/types';
+import { LogoutIcon, PlusIcon } from './Icons';
 
 interface NavBarProps {
     role: Role;
@@ -7,14 +8,20 @@ interface NavBarProps {
 
 export default function NavBar({ role, onLogout }: NavBarProps) {
     return (
-        <nav className="mx-auto flex w-full max-w-4xl flex-wrap justify-end gap-3 px-4 pt-6">
+        <nav className="ml-auto flex flex-wrap gap-3">
             {/* Only admins see "Add Location"; it stays disabled until the feature exists */}
             {role === 'admin' && (
-                <button type="button" className="button" disabled>
+                <button type="button" className="button button--small" disabled>
+                    <PlusIcon />
                     Add Location
                 </button>
             )}
-            <button type="button" className="button button--outline" onClick={onLogout}>
+            <button
+                type="button"
+                className="button button--outline button--small"
+                onClick={onLogout}
+            >
+                <LogoutIcon />
                 Logout
             </button>
         </nav>

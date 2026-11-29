@@ -10,6 +10,7 @@
 */
 @theme {
     --color-forest: #228b22;
+    --color-forest-light: #2e9b2e; /* button hover */
     --color-bark: #8b4513;
     --color-sky: #87ceeb;
     --color-linen: #f5f5dc;
@@ -42,9 +43,16 @@
 /* Reusable building blocks, used in TSX as className="card" or "button" */
 @layer components {
     .card {
-        padding: 2rem;
+        padding: 1.25rem;
         border-radius: 40px;
         background: rgba(34, 139, 34, 0.1);
+    }
+
+    /* More room from 40rem (640px) on, the same breakpoint as Tailwind's sm: */
+    @media (width >= 40rem) {
+        .card {
+            padding: 2rem;
+        }
     }
 
     .card--earth {
@@ -78,7 +86,17 @@
         box-shadow: 0 10px 30px rgba(34, 139, 34, 0.3);
         transition:
             background-color 150ms ease,
+            border-color 150ms ease,
             color 150ms ease;
+    }
+
+    /* Smaller variant with room for an icon, e.g. in the nav bar */
+    .button--small {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1.25rem;
+        font-size: 1rem;
     }
 
     .button--outline {
@@ -88,8 +106,25 @@
         box-shadow: none;
     }
 
-    .button:hover,
+    /* Three states: base --forest, lighter on hover, darker while pressed (:active) */
+    .button:hover {
+        border-color: var(--color-forest-light);
+        background: var(--color-forest-light);
+    }
+
+    .button:active {
+        border-color: var(--color-leaf-text);
+        background: var(--color-leaf-text);
+    }
+
+    /* Outline: transparent, light green tint on hover, filled dark green while pressed */
     .button--outline:hover {
+        border-color: var(--color-leaf-text);
+        background: rgba(34, 139, 34, 0.15);
+        color: var(--color-leaf-text);
+    }
+
+    .button--outline:active {
         background: var(--color-leaf-text);
         color: #ffffff;
     }

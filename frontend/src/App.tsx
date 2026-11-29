@@ -33,9 +33,10 @@ function App() {
 
     return (
         <div className="flex min-h-screen flex-col">
-            <Header firstname={firstname} />
-            {/* The nav bar exists only after login */}
-            {auth && <NavBar role={auth.role} onLogout={handleLogout} />}
+            <Header firstname={firstname}>
+                {/* The nav bar exists only after login */}
+                {auth && <NavBar role={auth.role} onLogout={handleLogout} />}
+            </Header>
             <main className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
                 {/* Decorative blobs only on wide screens, in the empty margin next to the box */}
                 <div

@@ -3,8 +3,8 @@ export default function Footer() {
         <footer>
             <div className="wave" aria-hidden="true" />
             <div className="bg-forest/12">
-                <div className="mx-auto max-w-4xl px-4 pb-6 pt-2 text-sm">
-                    <a href="#" className="hover:text-leaf-ink hover:underline">
+                <div className="mx-auto max-w-4xl px-4 pb-3 text-sm">
+                    <a href="#" className="inline-block py-3 hover:text-leaf-ink hover:underline">
                         About us
                     </a>
                 </div>
